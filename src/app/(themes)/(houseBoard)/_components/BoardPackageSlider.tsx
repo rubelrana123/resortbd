@@ -80,7 +80,7 @@ export default function BoardPackageSlider({
           </p>
         </div>
         <Link
-          href="/board#packages"
+          href="/board-packages"
           className="inline-flex items-center gap-1 text-sm font-bold text-[#1f4f81] hover:text-[#1aa6a7]"
         >
           View All

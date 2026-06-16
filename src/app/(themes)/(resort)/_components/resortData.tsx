@@ -50,6 +50,72 @@ export type ResortOffer = {
 };
 
 export const specialOffers: ResortOffer[] = [
+   {
+    id: "banabash-eco",
+    slug: "banabash-eco-village",
+    name: "Banabash Eco Village",
+    location: "Sundarban - West Dhangmari, Mongla",
+    rating: 5.0,
+    price: 4875,
+    discount: "25% OFF",
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "sunset-bay",
+    slug: "sunset-bay-resort",
+    name: "Sunset Bay Resort",
+    location: "Cox's Bazar",
+    rating: 4.9,
+    price: 7200,
+    discount: "Hot",
+    image:
+      "https://images.unsplash.com/photo-1571008887538-b36bb687f378?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "tea-garden",
+    slug: "tea-garden-resort",
+    name: "Tea Garden Resort",
+    location: "Sreemangal",
+    rating: 4.7,
+    price: 4200,
+    discount: "Popular",
+    image:
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "island-bliss",
+    slug: "island-bliss-resort",
+    name: "Island Bliss Resort",
+    location: "Saint Martin",
+    rating: 4.8,
+    price: 8900,
+    discount: "Trending",
+    image:
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "mountain-crown",
+    slug: "mountain-crown-resort",
+    name: "Mountain Crown Resort",
+    location: "Bandarban",
+    rating: 4.6,
+    price: 5800,
+    discount: "New",
+    image:
+      "https://images.unsplash.com/photo-1564501049422-2656f9c8f9f0?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "lake-side",
+    slug: "lake-side-resort",
+    name: "Lake Side Resort",
+    location: "Rangamati",
+    rating: 4.5,
+    price: 4100,
+    discount: "Best",
+    image:
+      "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=80",
+  },
   {
     id: "triton-eco",
     slug: "triton-eco-village",
@@ -185,9 +251,76 @@ export const popularResorts: ResortOffer[] = [
     image:
       "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=80",
   },
+   {
+    id: "banabash-eco",
+    slug: "banabash-eco-village",
+    name: "Banabash Eco Village",
+    location: "Sundarban - West Dhangmari, Mongla",
+    rating: 5.0,
+    price: 4875,
+    discount: "25% OFF",
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "sunset-bay",
+    slug: "sunset-bay-resort",
+    name: "Sunset Bay Resort",
+    location: "Cox's Bazar",
+    rating: 4.9,
+    price: 7200,
+    discount: "Hot",
+    image:
+      "https://images.unsplash.com/photo-1571008887538-b36bb687f378?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "tea-garden",
+    slug: "tea-garden-resort",
+    name: "Tea Garden Resort",
+    location: "Sreemangal",
+    rating: 4.7,
+    price: 4200,
+    discount: "Popular",
+    image:
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "island-bliss",
+    slug: "island-bliss-resort",
+    name: "Island Bliss Resort",
+    location: "Saint Martin",
+    rating: 4.8,
+    price: 8900,
+    discount: "Trending",
+    image:
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "mountain-crown",
+    slug: "mountain-crown-resort",
+    name: "Mountain Crown Resort",
+    location: "Bandarban",
+    rating: 4.6,
+    price: 5800,
+    discount: "New",
+    image:
+      "https://images.unsplash.com/photo-1564501049422-2656f9c8f9f0?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "lake-side",
+    slug: "lake-side-resort",
+    name: "Lake Side Resort",
+    location: "Rangamati",
+    rating: 4.5,
+    price: 4100,
+    discount: "Best",
+    image:
+      "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=80",
+  },
 ];
 
 export type Destination = {
+  properties: number;
   id: string;
   name: string;
   image: string;
@@ -197,38 +330,38 @@ export const popularDestinations: Destination[] = [
   {
     id: "netrokona",
     name: "NETROKONA",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+    properties: 0
   },
   {
     id: "tetulia",
     name: "TETULIA",
-    image:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80",
+    properties: 0
   },
   {
     id: "coxs-bazar",
     name: "COX'S BAZAR",
-    image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+    properties: 0
   },
   {
     id: "sreemangal",
     name: "SREEMANGAL",
-    image:
-      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80",
+    properties: 0
   },
   {
     id: "bandarban",
     name: "BANDARBAN",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+    properties: 0
   },
   {
     id: "sylhet",
     name: "SYLHET",
-    image:
-      "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
+    properties: 0
   },
 ];
 

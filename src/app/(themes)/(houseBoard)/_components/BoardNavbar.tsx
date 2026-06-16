@@ -61,7 +61,7 @@ export default function BoardNavbar() {
 
         <div className="flex items-center gap-3 text-sm font-medium">
           <Link
-            href="/board#join"
+            href="/board-join"
             className="
               hidden sm:inline-flex items-center gap-2
               rounded-full px-5 py-3
@@ -75,7 +75,7 @@ export default function BoardNavbar() {
           </Link>
 
           <Link
-            href="/board#contact"
+            href="/board-contact"
             className="hidden lg:flex items-center gap-2 text-[#143763]"
           >
             <Icon className="h-4 w-4 text-[#1fa8a9]">

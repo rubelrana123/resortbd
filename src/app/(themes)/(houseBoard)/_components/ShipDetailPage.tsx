@@ -105,7 +105,7 @@ export default function ShipDetailPage({ trip }: ShipDetailPageProps) {
             Tours
           </Link>
           <LuChevronRight className="h-4 w-4" />
-          <Link href="/ships#packages" className="hover:text-[#1aa6a7]">
+          <Link href="/ships-packages" className="hover:text-[#1aa6a7]">
             Packages
           </Link>
           <LuChevronRight className="h-4 w-4" />

@@ -1,9 +1,16 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LuChevronLeft, LuChevronRight, LuHeart, LuMapPin, LuStar } from "react-icons/lu";
+import {
+  LuChevronLeft,
+  LuChevronRight,
+  LuHeart,
+  LuMapPin,
+  LuStar,
+} from "react-icons/lu";
 import type { ResortOffer } from "./resortData";
 
 type ResortOffersSliderProps = {
@@ -38,15 +45,12 @@ function ResortCard({ offer }: { offer: ResortOffer }) {
   return (
     <Link
       href={`/resort/${offer.slug}`}
-      className="
-        block w-[280px] shrink-0 snap-start
-        sm:w-[300px] lg:w-[320px]
-      "
+      className="resort-card block w-70 shrink-0 snap-start sm:w-75 lg:w-[320px]"
     >
       <div className="relative overflow-hidden rounded-[18px]">
-        <div className="relative aspect-[4/3]">
+        <div className="relative aspect-4/3">
           <Image
-            src={offer.image}
+            src={offer.image?.trim() || "/fallback.jpg"}
             alt={offer.name}
             fill
             className="object-cover"
@@ -54,25 +58,14 @@ function ResortCard({ offer }: { offer: ResortOffer }) {
           />
         </div>
 
-        <span
-          className="
-            absolute left-3 top-3 rounded-md
-            bg-[#22c55e] px-2.5 py-1
-            text-[11px] font-black uppercase text-white
-          "
-        >
+        <span className="absolute left-3 top-3 rounded-md bg-[#22c55e] px-2.5 py-1 text-[11px] font-black uppercase text-white">
           {offer.discount}
         </span>
 
         <button
           type="button"
           aria-label={`Save ${offer.name}`}
-          className="
-            absolute right-3 top-3 flex h-9 w-9
-            items-center justify-center rounded-full
-            bg-white/95 text-[#1f4f81]
-            shadow-md transition hover:scale-105
-          "
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#1f4f81] shadow-md transition hover:scale-105"
         >
           <LuHeart className="h-4 w-4" />
         </button>
@@ -110,8 +103,10 @@ export default function ResortOffersSlider({
   viewAllHref = "#",
 }: ResortOffersSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideCount, setSlideCount] = useState(1);
+  const [cardWidth, setCardWidth] = useState(0);
 
   const getVisibleCount = useCallback(() => {
     if (typeof window === "undefined") return 1;
@@ -120,82 +115,78 @@ export default function ResortOffersSlider({
     return 1;
   }, []);
 
-  const updateSlideState = useCallback(() => {
-    const visible = getVisibleCount();
-    const maxIndex = Math.max(items.length - visible, 0);
-    setSlideCount(maxIndex + 1);
-    setActiveIndex((current) => Math.min(current, maxIndex));
-  }, [getVisibleCount, items.length]);
-
-  useEffect(() => {
-    updateSlideState();
-    window.addEventListener("resize", updateSlideState);
-    return () => window.removeEventListener("resize", updateSlideState);
-  }, [updateSlideState]);
-
-  const scrollToIndex = (index: number) => {
+  const updateLayout = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    const card = track.querySelector("article");
+    const card = track.querySelector(".resort-card") as HTMLElement;
     if (!card) return;
 
-    const gap = 24;
-    const cardWidth = card.getBoundingClientRect().width + gap;
-    track.scrollTo({ left: cardWidth * index, behavior: "smooth" });
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || "0");
+
+    const width = card.getBoundingClientRect().width + gap;
+    setCardWidth(width);
+
+    const visible = getVisibleCount();
+    const maxIndex = Math.max(items.length - visible, 0);
+
+    setSlideCount(maxIndex + 1);
+    setActiveIndex((prev) => Math.min(prev, maxIndex));
+  }, [getVisibleCount, items.length]);
+
+  useEffect(() => {
+    updateLayout();
+    window.addEventListener("resize", updateLayout);
+    return () => window.removeEventListener("resize", updateLayout);
+  }, [updateLayout]);
+
+  const scrollToIndex = (index: number) => {
+    const track = trackRef.current;
+    if (!track || !cardWidth) return;
+
+    track.scrollTo({
+      left: cardWidth * index,
+      behavior: "smooth",
+    });
+
     setActiveIndex(index);
   };
 
   const handleScroll = () => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !cardWidth) return;
 
-    const card = track.querySelector("article");
-    if (!card) return;
-
-    const gap = 24;
-    const cardWidth = card.getBoundingClientRect().width + gap;
     const index = Math.round(track.scrollLeft / cardWidth);
     setActiveIndex(Math.min(index, slideCount - 1));
   };
 
   return (
     <section className="px-5 py-14 sm:px-8 lg:px-[7vw]">
+      {/* HEADER */}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-black text-[#142844] sm:text-3xl">
-            {title}{" "}
-            <span className="text-[#1aa6a7]">{highlight}</span>
+            {title} <span className="text-[#1aa6a7]">{highlight}</span>
           </h2>
           <p className="mt-1 text-sm text-[#5a7a9a]">{subtitle}</p>
         </div>
 
         <Link
           href={viewAllHref}
-          className="
-            inline-flex items-center gap-1 text-sm font-bold
-            text-[#1f4f81] transition hover:text-[#1aa6a7]
-          "
+          className="inline-flex items-center gap-1 text-sm font-bold text-[#1f4f81] hover:text-[#1aa6a7]"
         >
-          View All
-          <LuChevronRight className="h-4 w-4" />
+          View All <LuChevronRight className="h-4 w-4" />
         </Link>
       </div>
 
+      {/* SLIDER */}
       <div className="relative">
         <button
           type="button"
-          aria-label="Previous slide"
           onClick={() => scrollToIndex(Math.max(activeIndex - 1, 0))}
           disabled={activeIndex === 0}
-          className="
-            absolute -left-3 top-[38%] z-10 hidden h-11 w-11
-            -translate-y-1/2 items-center justify-center
-            rounded-full border border-[#d8e6f5] bg-white
-            text-[#1f4f81] shadow-md transition
-            hover:border-[#1aa6a7] hover:text-[#1aa6a7]
-            disabled:opacity-40 lg:flex
-          "
+          className="absolute -left-3 top-[32%] z-10  h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow-md lg:flex disabled:opacity-40"
         >
           <LuChevronLeft className="h-5 w-5" />
         </button>
@@ -203,57 +194,26 @@ export default function ResortOffersSlider({
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="
-            flex snap-x snap-mandatory gap-6 overflow-x-auto
-            scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none]
-            [&::-webkit-scrollbar]:hidden
-          "
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 scrollbar-none"
         >
-          {items.map((offer) => (
-            <ResortCard key={offer.id} offer={offer} />
+          {items.map((offer, index) => (
+            <ResortCard
+              key={`${offer.slug}-${index}`} // FIXED: unique key guaranteed
+              offer={offer}
+            />
           ))}
         </div>
 
         <button
           type="button"
-          aria-label="Next slide"
           onClick={() =>
             scrollToIndex(Math.min(activeIndex + 1, slideCount - 1))
           }
           disabled={activeIndex >= slideCount - 1}
-          className="
-            absolute -right-3 top-[38%] z-10 hidden h-11 w-11
-            -translate-y-1/2 items-center justify-center
-            rounded-full border border-[#d8e6f5] bg-white
-            text-[#1f4f81] shadow-md transition
-            hover:border-[#1aa6a7] hover:text-[#1aa6a7]
-            disabled:opacity-40 lg:flex
-          "
+          className="absolute -right-3 top-[30%] z-10 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow-md lg:flex disabled:opacity-40"
         >
           <LuChevronRight className="h-5 w-5" />
         </button>
-      </div>
-
-      <div className="mt-8 flex justify-center">
-        <div
-          className="
-            relative h-2 w-full max-w-[280px]
-            rounded-full bg-[#dce8f5]
-          "
-          role="tablist"
-          aria-label="Slider progress"
-        >
-          <span
-            className="
-              absolute top-0 h-2 rounded-full
-              bg-[#1aa6a7] transition-all duration-300
-            "
-            style={{
-              width: `${100 / slideCount}%`,
-              left: `${(activeIndex / slideCount) * 100}%`,
-            }}
-          />
-        </div>
       </div>
     </section>
   );

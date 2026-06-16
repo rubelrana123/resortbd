@@ -39,12 +39,7 @@ function DatePickerField({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <span
-        className="
-          flex items-center gap-2 text-[11px] font-black uppercase
-          tracking-[0.16em] text-[var(--board-form-label)]
-        "
-      >
+      <span className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--board-form-label)]">
         <LuCalendar className="h-3.5 w-3.5" />
         {label}
       </span>
@@ -59,6 +54,15 @@ function DatePickerField({
               bg-[var(--board-form-bg)] px-3.5 text-left
               text-sm font-medium text-[var(--board-form-text)]
               shadow-inner shadow-white
+
+              cursor-pointer
+              transition-all duration-200
+
+              hover:border-[#1aa6a7]
+              hover:bg-[#f6fbff]
+              hover:shadow-md
+
+              focus:outline-none focus:ring-2 focus:ring-[#1aa6a7]/40
             "
           >
             <LuCalendar className="h-4 w-4 shrink-0 text-[#4c83b8]" />
@@ -85,10 +89,10 @@ function DatePickerField({
 export default function BoardSearchForm() {
   const [destination, setDestination] = useState("");
   const [departure, setDeparture] = useState<Date | undefined>(
-    new Date(2026, 5, 15),
+    new Date(2026, 5, 15)
   );
   const [returnDate, setReturnDate] = useState<Date | undefined>(
-    new Date(2026, 5, 16),
+    new Date(2026, 5, 16)
   );
   const [tripType, setTripType] = useState("package");
 
@@ -103,27 +107,30 @@ export default function BoardSearchForm() {
       "
       onSubmit={(event) => event.preventDefault()}
     >
+      {/* DESTINATION */}
       <div className="flex flex-1 flex-col gap-2">
-        <span
-          className="
-            flex items-center gap-2 text-[11px] font-black uppercase
-            tracking-[0.16em] text-[var(--board-form-label)]
-          "
-        >
+        <span className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--board-form-label)]">
           <LuMapPin className="h-3.5 w-3.5" />
           Destination
         </span>
 
-        <Select
-          value={destination || undefined}
-          onValueChange={setDestination}
-        >
+        <Select value={destination || undefined} onValueChange={setDestination}>
           <SelectTrigger
             className="
               !h-[46px] !w-full rounded-[10px]
               border-[var(--board-form-border)]
               bg-[var(--board-form-bg)] px-3.5
               text-sm font-medium text-[var(--board-form-text)]
+
+              cursor-pointer
+              transition-all duration-200
+
+              hover:border-[#1aa6a7]
+              hover:bg-[#f6fbff]
+              hover:shadow-md
+
+              focus:outline-none focus:ring-2 focus:ring-[#1aa6a7]/40
+
               data-placeholder:text-[#7a96b3]
             "
           >
@@ -140,6 +147,7 @@ export default function BoardSearchForm() {
         </Select>
       </div>
 
+      {/* DATE */}
       <DatePickerField
         label="Date"
         value={departure}
@@ -154,6 +162,7 @@ export default function BoardSearchForm() {
         className="lg:w-[130px]"
       />
 
+      {/* RETURN */}
       <DatePickerField
         label="Return"
         value={returnDate}
@@ -166,13 +175,9 @@ export default function BoardSearchForm() {
         className="lg:w-[130px]"
       />
 
+      {/* TRIP TYPE */}
       <div className="flex flex-col gap-2 lg:w-[200px]">
-        <span
-          className="
-            flex items-center gap-2 text-[11px] font-black uppercase
-            tracking-[0.16em] text-[var(--board-form-label)]
-          "
-        >
+        <span className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[var(--board-form-label)]">
           <Icon className="h-3.5 w-3.5">
             <path d="M12 3v12m0-12 6.5 9H12m0-9-6.5 9H12M4 17h16l-2 4H6z" />
           </Icon>
@@ -189,7 +194,10 @@ export default function BoardSearchForm() {
               type="button"
               onClick={() => setTripType(option.value)}
               className={`
-                flex-1 rounded-[8px] text-xs font-bold transition
+                flex-1 rounded-[8px] text-xs font-bold transition-all duration-200
+
+                cursor-pointer
+
                 ${
                   tripType === option.value
                     ? "bg-[#1aa6a7] text-white shadow-sm"
@@ -203,14 +211,26 @@ export default function BoardSearchForm() {
         </div>
       </div>
 
+      {/* SEARCH BUTTON */}
       <button
         type="submit"
         className="
           flex h-[46px] items-center justify-center gap-2
           rounded-[10px] px-7 text-sm font-black text-white
           lg:min-w-[120px] lg:self-end
+
           bg-gradient-to-r from-[var(--board-cta-mid)] to-[var(--board-cta-end)]
           shadow-[0_14px_30px_rgba(32,117,143,0.28)]
+
+          cursor-pointer
+          transition-all duration-200
+
+          hover:scale-[1.05]
+          hover:shadow-[0_18px_40px_rgba(32,117,143,0.35)]
+          hover:brightness-110
+
+          active:scale-95
+          focus:outline-none focus:ring-2 focus:ring-[#1aa6a7]/40
         "
       >
         <LuSearch className="h-4 w-4" />

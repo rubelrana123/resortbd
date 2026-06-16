@@ -38,12 +38,7 @@ function DatePickerField({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <span
-        className="
-          flex items-center gap-2 text-[11px] font-black uppercase
-          tracking-[0.16em] text-[var(--resort-form-label)]
-        "
-      >
+      <span className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-(--resort-form-label)">
         <LuCalendar className="h-3.5 w-3.5" />
         {label}
       </span>
@@ -53,12 +48,20 @@ function DatePickerField({
           <button
             type="button"
             className="
-              flex h-[46px] w-full items-center gap-3 rounded-[10px]
-              border border-[var(--resort-form-border)]
-              bg-[var(--resort-form-bg)] px-3.5 text-left
-              text-sm font-medium text-[var(--resort-form-text)]
-              shadow-inner shadow-white transition-colors
-              hover:border-[#b8cfe8]
+              flex h-11.5 w-full items-center gap-3 rounded-[10px]
+              border border-(--resort-form-border)
+              bg-(--resort-form-bg) px-3.5 text-left
+              text-sm font-medium text-(--resort-form-text)
+              shadow-inner shadow-white
+
+              cursor-pointer
+              transition-all duration-200
+
+              hover:border-[#1aa6a7]
+              hover:bg-[#f6fbff]
+              hover:shadow-md
+
+              focus:outline-none focus:ring-2 focus:ring-[#1aa6a7]/40
             "
           >
             <LuCalendar className="h-4 w-4 shrink-0 text-[#4c83b8]" />
@@ -66,7 +69,7 @@ function DatePickerField({
           </button>
         </PopoverTrigger>
 
-        <PopoverContent className="z-[200] w-auto p-0" align="start">
+        <PopoverContent align="start" sideOffset={8} className="z-50 w-auto p-0">
           <Calendar
             mode="single"
             selected={value}
@@ -85,52 +88,55 @@ function DatePickerField({
 export default function ResortSearchForm() {
   const [destination, setDestination] = useState<string>("");
   const [checkIn, setCheckIn] = useState<Date | undefined>(
-    new Date(2026, 0, 13),
+    new Date(2026, 0, 13)
   );
   const [checkOut, setCheckOut] = useState<Date | undefined>(
-    new Date(2026, 0, 14),
+    new Date(2026, 0, 14)
   );
 
   return (
     <form
       className="
-        mt-10 flex w-full max-w-[920px] flex-col gap-4 rounded-[18px]
+        mt-10 flex w-full max-w-230 flex-col gap-4 rounded-[18px]
         bg-white p-5 text-left text-[#173a63]
         sm:p-7
         lg:flex-row lg:items-end lg:gap-4
-        shadow-[var(--resort-shadow-form)]
+        shadow-(--resort-shadow-form)
       "
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={(e) => e.preventDefault()}
     >
+      {/* DESTINATION */}
       <div className="flex flex-1 flex-col gap-2">
-        <span
-          className="
-            flex items-center gap-2 text-[11px] font-black uppercase
-            tracking-[0.16em] text-[var(--resort-form-label)]
-          "
-        >
+        <span className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-(--resort-form-label)">
           <LuMapPin className="h-3.5 w-3.5" />
           Destination
         </span>
 
-        <Select
-          value={destination || undefined}
-          onValueChange={setDestination}
-        >
+        <Select value={destination || undefined} onValueChange={setDestination}>
           <SelectTrigger
             className="
-              !h-[46px] !w-full rounded-[10px]
-              border-[var(--resort-form-border)]
-              bg-[var(--resort-form-bg)] px-3.5
-              text-sm font-medium text-[var(--resort-form-text)]
+              h-11.5! w-full! rounded-[10px]
+              border-(--resort-form-border)
+              bg-(--resort-form-bg) px-3.5
+              text-sm font-medium text-(--resort-form-text)
               shadow-inner shadow-white
+
+              cursor-pointer
+              transition-all duration-200
+
+              hover:border-[#1aa6a7]
+              hover:bg-[#f6fbff]
+              hover:shadow-md
+
+              focus:outline-none focus:ring-2 focus:ring-[#1aa6a7]/40
+
               data-placeholder:text-[#7a96b3]
             "
           >
             <SelectValue placeholder="Where do you want to go?" />
           </SelectTrigger>
 
-          <SelectContent position="popper" className="z-[200]">
+          <SelectContent position="popper" className="z-50">
             {destinationOptions.map((option) => (
               <SelectItem key={option} value={option}>
                 {option}
@@ -140,6 +146,7 @@ export default function ResortSearchForm() {
         </Select>
       </div>
 
+      {/* CHECK-IN */}
       <DatePickerField
         label="Check-in"
         value={checkIn}
@@ -151,9 +158,10 @@ export default function ResortSearchForm() {
             setCheckOut(nextDay);
           }
         }}
-        className="lg:w-[160px]"
+        className="lg:w-40"
       />
 
+      {/* CHECK-OUT */}
       <DatePickerField
         label="Check-out"
         value={checkOut}
@@ -163,19 +171,30 @@ export default function ResortSearchForm() {
             ? new Date(checkIn.getTime() + 24 * 60 * 60 * 1000)
             : undefined
         }
-        className="lg:w-[160px]"
+        className="lg:w-40"
       />
 
+      {/* SEARCH BUTTON */}
       <button
-        type="submit"
+        type="button"
         aria-label="Search resorts"
         className="
-          flex h-[46px] min-w-[46px] items-center justify-center gap-2
+          flex h-11.5 min-w-11.5 items-center justify-center gap-2
           rounded-[10px] px-6 text-sm font-black text-white
           lg:self-end
-          bg-gradient-to-r from-[#1f6c8a] to-[#2ba4a2]
+
+          bg-linear-to-r from-[#1f6c8a] to-[#2ba4a2]
           shadow-[0_14px_30px_rgba(32,117,143,0.28)]
-          transition-transform hover:scale-[1.02]
+
+          cursor-pointer
+          transition-all duration-200
+
+          hover:scale-[1.05]
+          hover:shadow-[0_18px_40px_rgba(32,117,143,0.35)]
+          hover:brightness-110
+
+          active:scale-95
+          focus:outline-none focus:ring-2 focus:ring-[#1aa6a7]/40
         "
       >
         <LuSearch className="h-5 w-5 shrink-0" />

@@ -81,7 +81,7 @@ export default function BoardOffersSlider({
           <p className="mt-1 text-sm text-[#5a7a9a]">{subtitle}</p>
         </div>
         <Link
-          href="/board#offers"
+          href="/board-offers"
           className="inline-flex items-center gap-1 text-sm font-bold text-[#1f4f81] hover:text-[#1aa6a7]"
         >
           View All
